@@ -24,3 +24,10 @@ assert(!element('shortage-list').innerHTML.includes('>A<small>12/31 · 10개 부
 assert.equal(element('shortage-list').innerHTML,'<div class="part-tile" role="listitem">C<small>01/02 · 10개 부족</small></div>');
 assert(element('urgent-list').innerHTML.includes('없습니다'));
 console.log('PASS: grouped shortage lists, shortage amounts, 3-day inclusive boundary across year-end, zero stock, zero shipment exclusion, positive-stock exclusion, search synchronization and empty state.');
+
+for (const n of [-1,0,199,200,201]){
+ ctx.check={name:'테스트',production:{stock:120,total:0},shipping:{stock:180,total:0}}
+ ctx.check.production.total=300-n
+ assert.equal(result('remaining(check)'),n)
+ assert.equal(result('partName(check).includes("balance-low")'),n<200)
+}
